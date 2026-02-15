@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Largest Economies Dashboard (2000-2025)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="container">
+    <header class="hero card">
+      <p class="eyebrow">Global Economy Snapshot</p>
+      <h1>How the World’s Largest Economies Changed (2000-2025)</h1>
+      <p class="subhead">Interactive dashboard based on Visual Capitalist’s ranking using IMF nominal GDP data (current USD).</p>
+
+      <div class="hero-controls">
+        <div class="toggle" role="group" aria-label="Select year">
+          <button id="year2000" class="year-btn active" data-year="2000">2000</button>
+          <button id="year2025" class="year-btn" data-year="2025">2025</button>
+        </div>
+        <label class="auto-play">
+          <input type="checkbox" id="autoplay" />
+          <span>Auto switch</span>
+        </label>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="panel-grid">
+      <article class="card panel rank-panel">
+        <div class="panel-head">
+          <h2>Top 20 Ranking</h2>
+          <p id="yearLabel">Year: 2000</p>
+        </div>
+        <div id="bars" class="bars"></div>
+      </article>
+
+      <article class="card panel table-panel">
+        <div class="panel-head">
+          <h2>Country Details</h2>
+          <p id="tableHint">Sorted by rank for 2000</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Country</th>
+                <th>GDP (T USD)</th>
+                <th>Rank Shift vs 2000</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel-grid lower">
+      <article class="card panel insights-panel">
+        <div class="panel-head">
+          <h2>Key Takeaways</h2>
+          <p>Highlights from the post</p>
+        </div>
+        <ul id="insightsList" class="insights-list"></ul>
+      </article>
+
+      <article class="card panel changes-panel">
+        <div class="panel-head">
+          <h2>Top 20 Country</h2>
+          <p>Who entered and exited by 2025</p>
+        </div>
+        <div class="chips-block">
+          <h3>Entered by 2025</h3>
+          <div id="enteredChips" class="chips"></div>
+        </div>
+        <div class="chips-block">
+          <h3>Exited after 2000</h3>
+          <div id="exitedChips" class="chips"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <h2>Shared Countries: Rank Shift (2000 -> 2025)</h2>
+        <p>Only countries present in both years</p>
+      </div>
+      <div id="slopeChart" class="slope-chart"></div>
+    </section>
+
+    <footer class="footer-note">
+      Source context: Visual Capitalist, “Ranked: How the World’s Largest Economies Have Changed Since 2000” (published January 19, 2026), based on IMF World Economic Outlook estimates.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

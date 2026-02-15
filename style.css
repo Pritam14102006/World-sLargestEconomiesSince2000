@@ -1,0 +1,396 @@
+﻿:root {
+  --bg: #eef3ff;
+  --bg-soft: #e8f1ff;
+  --card: #ffffff;
+  --text: #1a2433;
+  --muted: #4e5f78;
+  --line: #cfdbf5;
+  --primary: #2f7bff;
+  --primary-soft: #d7e6ff;
+  --secondary: #00b9a7;
+  --accent: #ff9f43;
+  --danger: #e06d88;
+  --shadow: 0 16px 42px rgba(33, 56, 96, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 8% 6%, #ffffff, transparent 36%),
+    linear-gradient(130deg, #f7fbff 0%, #eef3ff 45%, #f4f8ff 100%);
+  min-height: 100vh;
+}
+
+.bg-orb {
+  position: fixed;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(3px);
+}
+
+.orb-1 {
+  width: 360px;
+  height: 360px;
+  background: rgba(47, 123, 255, 0.24);
+  top: -120px;
+  right: -100px;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 185, 167, 0.24);
+  bottom: -120px;
+  left: -80px;
+}
+
+.container {
+  width: min(1180px, 94vw);
+  margin: 28px auto 40px;
+  display: grid;
+  gap: 18px;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), var(--card));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 22px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 999px;
+  right: -70px;
+  top: -70px;
+  background: radial-gradient(circle, rgba(255, 159, 67, 0.35), transparent 70%);
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 8px 0 8px;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.35rem, 2.6vw, 2.35rem);
+  line-height: 1.2;
+}
+
+.subhead {
+  margin: 0;
+  color: var(--muted);
+  max-width: 78ch;
+}
+
+.hero-controls {
+  margin-top: 16px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.toggle {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.year-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.year-btn.active {
+  background: linear-gradient(90deg, var(--primary), #3f96ff);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(47, 123, 255, 0.32);
+}
+
+.auto-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpi {
+  padding: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.99)),
+    linear-gradient(120deg, rgba(47, 123, 255, 0.12), rgba(0, 185, 167, 0.08));
+}
+
+.kpi p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.kpi strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 1.18rem;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1.03rem;
+}
+
+.panel-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.bars {
+  display: grid;
+  gap: 8px;
+  max-height: 640px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 36px 170px 1fr 66px;
+  gap: 9px;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.rank {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.country {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-track {
+  background: var(--bg-soft);
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5fb0ff, var(--primary), #4169ff);
+  transition: width 0.65s ease;
+}
+
+.bar-value {
+  text-align: right;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow: auto;
+  max-height: 640px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #edf4ff;
+  z-index: 1;
+}
+
+.shift-up {
+  color: #009b77;
+  font-weight: 700;
+}
+
+.shift-down {
+  color: #c55a74;
+  font-weight: 700;
+}
+
+.shift-flat {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.lower {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.insights-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: #2a3543;
+}
+
+.chips-block h3 {
+  margin: 8px 0 8px;
+  font-size: 0.9rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: linear-gradient(180deg, #f3f8ff, #eaf2ff);
+  border: 1px solid #c8d9ff;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.slope-chart {
+  overflow: auto;
+}
+
+.slope-svg text {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  fill: #334155;
+}
+
+.slope-svg .line {
+  stroke: #7ea7ff;
+  stroke-width: 1.4;
+  opacity: 0.85;
+}
+
+.slope-svg .line.up {
+  stroke: #00ae8f;
+}
+
+.slope-svg .line.down {
+  stroke: #df6b8a;
+}
+
+.slope-svg .line.flat {
+  stroke: #9aa7b8;
+}
+
+.footer-note {
+  color: #50627b;
+  font-size: 0.82rem;
+  padding: 3px 2px 16px;
+}
+
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .panel-grid,
+  .lower {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 30px 130px 1fr 56px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: 95vw;
+    margin-top: 14px;
+  }
+
+  .hero,
+  .panel,
+  .kpi {
+    padding: 13px;
+  }
+
+  .bar-row {
+    grid-template-columns: 28px 94px 1fr 52px;
+    gap: 6px;
+  }
+
+  .country {
+    font-size: 0.78rem;
+  }
+
+  .bar-value {
+    font-size: 0.75rem;
+  }
+}
